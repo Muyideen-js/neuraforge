@@ -3,55 +3,53 @@ import { motion } from "framer-motion";
 import { CONFIG } from "../config";
 import { agentHue } from "../data/agents";
 
-/* ── Logo: hexagon with circuit node ───────────────────────── */
+/* ── Logo: a forge flame with a neural node at its core ─── */
 export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
+  const id = useId().replace(/:/g, "");
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden>
-      <path d="M24 3l18 10.4v21.2L24 45 6 34.6V13.4z" fill="rgb(var(--c-primary) / 0.08)" stroke="rgb(var(--c-primary))" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M24 19v-7M28.3 26.5l6 3.5M19.7 26.5l-6 3.5" stroke="rgb(var(--c-accent))" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="24" cy="24" r="5" fill="rgb(var(--c-primary))" />
-      <circle cx="24" cy="11" r="2.4" fill="rgb(var(--c-accent))" />
-      <circle cx="35.3" cy="30.6" r="2.4" fill="rgb(var(--c-accent))" />
-      <circle cx="12.7" cy="30.6" r="2.4" fill="rgb(var(--c-accent))" />
+    <svg viewBox="0 0 40 40" className={className} aria-hidden>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#7CFFC7" />
+          <stop offset=".55" stopColor="#14F195" />
+          <stop offset="1" stopColor="#0A9E62" />
+        </linearGradient>
+      </defs>
+      <path d="M20 4c2 6 10 9.5 10 18.5A10 10 0 0 1 10 22.5c0-4.5 2.5-7.5 5-9.5.5 3 2 4.5 4 5C18 12.5 19 8 20 4z" fill={`url(#${id})`} />
+      <circle cx="20" cy="25" r="3.6" fill="#0B0E0B" />
+      <path d="M20 25 13 33M20 25l7 8" stroke="#0B0E0B" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
 
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
   return (
-    <span className="inline-flex items-center gap-2">
-      <LogoMark className={size === "lg" ? "h-9 w-9" : "h-7 w-7"} />
-      <span className={`font-display font-bold tracking-[0.06em] ${size === "lg" ? "text-xl" : "text-[17px]"}`}>
-        {CONFIG.brandName.slice(0, 5)}
-        <span className="text-primary">{CONFIG.brandName.slice(5)}</span>
-      </span>
+    <span className="inline-flex items-center gap-1.5">
+      <LogoMark className={size === "lg" ? "h-8 w-8" : "h-7 w-7"} />
+      <span className={`font-display font-bold lowercase tracking-[-0.02em] ${size === "lg" ? "text-[20px]" : "text-[18px]"}`}>{CONFIG.brandName}</span>
     </span>
   );
 }
 
-/* ── Agent avatar: hexagon with gradient + initials ───────── */
-export function AgentAvatar({ id, name, size = 36 }: { id: string; name: string; size?: number }) {
+/* ── Agent avatar: rounded tile with gradient art and initials ── */
+export function AgentAvatar({ id, name, size = 36, rounded = "rounded-[10px]" }: { id: string; name: string; size?: number; rounded?: string }) {
   const { a, b } = agentHue(id);
-  const gid = `av-${id}`;
   const initials = name
     .split(" ")
     .map((w) => w[0])
     .join("")
     .slice(0, 2);
   return (
-    <svg viewBox="0 0 40 40" width={size} height={size} className="shrink-0" aria-hidden>
-      <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={`hsl(${a} 90% 60%)`} />
-          <stop offset="1" stopColor={`hsl(${b} 85% 40%)`} />
-        </linearGradient>
-      </defs>
-      <path d="M20 1.5l16.5 9.5v19L20 39.5 3.5 30V11z" fill={`url(#${gid})`} />
-      <path d="M20 1.5l16.5 9.5v19L20 39.5 3.5 30V11z" fill="none" stroke="rgba(255,255,255,0.25)" />
-      <text x="20" y="25" textAnchor="middle" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="12" fill="#fff">
+    <span
+      className={`relative grid shrink-0 place-items-center overflow-hidden ${rounded} ring-1 ring-white/10`}
+      style={{ width: size, height: size, background: `radial-gradient(circle at 30% 25%, hsl(${a} 85% 62%), hsl(${b} 75% 28%) 75%)` }}
+      aria-hidden
+    >
+      <span className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,.18)_1px,transparent_1px)] [background-size:5px_5px] opacity-40" />
+      <span className="relative font-display font-bold text-white drop-shadow" style={{ fontSize: size * 0.36 }}>
         {initials}
-      </text>
-    </svg>
+      </span>
+    </span>
   );
 }
 

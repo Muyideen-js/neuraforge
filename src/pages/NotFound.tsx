@@ -9,7 +9,7 @@ export default function NotFound() {
       <p className="mt-2 text-muted">No agent lives at this address. Yet.</p>
       <div className="mt-6 flex gap-3">
         <Link to="/agents" className="btn-primary">Browse agents</Link>
-        <Link to="/builder" className="btn-ghost">Build one</Link>
+        <Link to="/launch" className="btn-ghost">Launch one</Link>
       </div>
     </div>
   );

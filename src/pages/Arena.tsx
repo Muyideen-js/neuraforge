@@ -47,7 +47,7 @@ export default function Arena() {
   const leader = last.a >= last.b ? "a" : "b";
 
   return (
-    <div className="container-x pt-10">
+    <div className="wrap pt-10">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <span className="eyebrow">

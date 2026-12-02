@@ -31,7 +31,7 @@ export default function Tools() {
   const totalCalls = TOOLS.reduce((s, t) => s + t.calls24h, 0);
 
   return (
-    <div className="container-x pt-10">
+    <div className="wrap pt-10">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <span className="eyebrow">
@@ -44,7 +44,7 @@ export default function Tools() {
         </div>
       </div>
 
-      <div className="sticky top-16 z-30 -mx-4 mt-8 border-b border-white/[0.06] bg-bg/85 px-4 py-4 backdrop-blur-xl sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
+      <div className="sticky top-[78px] z-30 -mx-4 mt-8 border-b border-white/[0.06] bg-bg/85 px-4 py-4 backdrop-blur-xl sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1">
             {(["All", ...TOOL_CATEGORIES] as const).map((c) => {
@@ -127,11 +127,11 @@ export default function Tools() {
       <AnimatePresence>
         {tools.length > 0 && (
           <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
-            <Link to="/builder" className="glow flex items-center gap-3 rounded-2xl bg-surface/95 px-5 py-3 text-sm font-semibold backdrop-blur">
+            <Link to="/launch" className="glow flex items-center gap-3 rounded-2xl bg-surface/95 px-5 py-3 text-sm font-semibold backdrop-blur">
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-primary font-mono text-bg">{tools.length}</span>
               tools in your agent draft
               <span className="flex items-center gap-1 text-primary">
-                Open builder <ArrowRight className="h-4 w-4" />
+                Open launcher <ArrowRight className="h-4 w-4" />
               </span>
             </Link>
           </motion.div>

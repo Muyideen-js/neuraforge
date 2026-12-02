@@ -38,14 +38,17 @@ const svg = `
   ${lines}${dots}
   <rect width="760" height="630" fill="url(#fade)"/>
   <g transform="translate(80 80)">
-    <path d="M30 2l26 15v30L30 62 4 47V17z" fill="${primary}" fill-opacity="0.1" stroke="${primary}" stroke-width="4" stroke-linejoin="round"/>
-    <circle cx="30" cy="32" r="7" fill="${primary}"/>
-    <path d="M30 25V14M36 36l9 5M24 36l-9 5" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
-    <text x="78" y="44" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="38" fill="#E8F1F2" letter-spacing="3">${brand.slice(0, half)}<tspan fill="${primary}">${brand.slice(half)}</tspan></text>
+    <svg width="64" height="64" viewBox="0 0 40 40">
+      <defs><linearGradient id="lm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CFFC7"/><stop offset=".55" stop-color="#14F195"/><stop offset="1" stop-color="#0A9E62"/></linearGradient></defs>
+      <path d="M20 4c2 6 10 9.5 10 18.5A10 10 0 0 1 10 22.5c0-4.5 2.5-7.5 5-9.5.5 3 2 4.5 4 5C18 12.5 19 8 20 4z" fill="url(#lm)"/>
+      <circle cx="20" cy="25" r="3.6" fill="${bg}"/>
+      <path d="M20 25 13 33M20 25l7 8" stroke="${bg}" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <text x="76" y="44" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="40" fill="#F5F5F5" letter-spacing="-0.5">${brand.toLowerCase()}</text>
   </g>
-  <text x="80" y="290" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="78" fill="#E8F1F2">The forge for</text>
-  <text x="80" y="380" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="78" fill="url(#t)">autonomous finance.</text>
-  <text x="80" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="29" fill="#7A8A90">Deploy AI agents that trade, earn and launch.</text>
+  <text x="80" y="290" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="78" fill="#F5F5F5">The Forge for</text>
+  <text x="80" y="380" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="78" fill="${primary}">Autonomous Finance.</text>
+  <text x="80" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="29" fill="#9CA39C">Give agents wallets, tools, and ways to earn.</text>
   <g transform="translate(80 500)" font-family="Consolas, monospace" font-size="20">
     <rect width="330" height="56" rx="12" fill="#030506" stroke="#ffffff" stroke-opacity="0.1"/>
     <text x="22" y="35" fill="${accent}">$</text>

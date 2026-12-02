@@ -11,13 +11,13 @@ export default {
         accent: v("accent"),
         ink: v("text"),
         muted: v("muted"),
-        up: "#00F5A0",
-        down: "#FF4D6A",
-        warn: "#FFB547",
+        up: "#14F195",
+        down: "#F87171",
+        warn: "#F5B544",
       },
       fontFamily: {
-        display: ["Sora", "Inter", "system-ui", "sans-serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
       keyframes: {
@@ -27,6 +27,8 @@ export default {
       },
       animation: {
         marquee: "marquee 50s linear infinite",
+        spinslow: "spin 40s linear infinite",
+        spinrev: "spin 60s linear infinite reverse",
         blink: "blink 1s step-end infinite",
         scan: "scan 3s linear infinite",
       },

@@ -1,77 +1,103 @@
 import { Link } from "react-router-dom";
-import { Send } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { CONFIG } from "../config";
-import { CABlock, XIcon } from "./CABlock";
+import { getCA } from "../lib/ca";
 import { Logo } from "./ui";
 
-const COLS = [
+type L = { label: string; to: string; ext?: boolean };
+const COLS: { title: string; links: L[] }[] = [
   {
     title: "Product",
     links: [
-      { to: "/builder", label: "Agent builder" },
-      { to: "/agents", label: "Explore agents" },
-      { to: "/tools", label: "Tool marketplace" },
-      { to: "/arena", label: "Arena" },
+      { label: "Dashboard", to: "/dashboard" },
+      { label: "Agent tokens", to: "/agents" },
+      { label: "Marketplace", to: "/marketplace" },
+      { label: "Arena", to: "/arena" },
+      { label: `$${CONFIG.ticker}`, to: "/forge" },
+      { label: "Tool catalog", to: "/tools" },
     ],
   },
   {
-    title: "Build",
+    title: "Platform",
     links: [
-      { to: "/developers", label: "Developers" },
-      { to: "/developers#sdk", label: "SDK" },
-      { to: "/developers#mcp", label: "MCP connector" },
-      { to: "/#roadmap", label: "Roadmap" },
+      { label: "Launch an agent", to: "/launch" },
+      { label: "Leaderboard", to: "/leaderboard" },
+      { label: "Developers / API", to: "/developers" },
+      { label: "MCP", to: "/mcp" },
+      { label: "Docs", to: "/developers#docs" },
+    ],
+  },
+  {
+    title: "Community",
+    links: [
+      { label: "X (Twitter)", to: CONFIG.socials.x, ext: true },
+      { label: "Telegram", to: CONFIG.socials.telegram, ext: true },
+      { label: "FAQ", to: "/#faq" },
     ],
   },
   {
     title: "Token",
     links: [
-      { to: "/#tokenomics", label: `$${CONFIG.ticker} tokenomics` },
-      { to: "/#flywheel", label: "Revenue flywheel" },
-      { to: "/#faq", label: "FAQ" },
+      { label: "Tokenomics", to: "/forge#tokenomics" },
+      { label: "Flywheel", to: "/forge" },
+      { label: "Fee split", to: "/forge#split" },
     ],
   },
 ];
 
 export function Footer() {
+  const ca = getCA();
   return (
-    <footer className="mt-24 border-t border-white/[0.06] bg-surface/40">
-      <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr_0.8fr]">
-        <div className="space-y-5">
-          <Logo size="lg" />
-          <p className="max-w-sm text-sm text-muted">{CONFIG.tagline} Autonomous agents with wallets, tools and tokens, built on {CONFIG.chain}.</p>
-          <CABlock variant="inline" />
-        </div>
-        {COLS.map((c) => (
-          <div key={c.title}>
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{c.title}</p>
-            <ul className="space-y-2.5 text-sm">
-              {c.links.map((l) => (
-                <li key={l.label}>
-                  <Link to={l.to} className="text-ink/80 transition hover:text-primary">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+    <footer className="wrap mt-24 pb-8">
+      <div className="rounded-2xl border border-white/[0.06] bg-[#0b0b0b] px-6 py-10 sm:px-10">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_repeat(4,1fr)]">
+          <div>
+            <Logo />
+            <p className="mt-4 max-w-[230px] text-[15px] leading-relaxed text-ink/85">
+              The Forge for Autonomous Finance. Build agents with wallets, tools and their own tokens on {CONFIG.chain}.
+            </p>
           </div>
-        ))}
-        <div>
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Community</p>
-          <div className="flex gap-2">
-            <a href={CONFIG.socials.x} target="_blank" rel="noreferrer" aria-label="X" className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] transition hover:border-primary/50 hover:text-primary">
-              <XIcon />
-            </a>
-            <a href={CONFIG.socials.telegram} target="_blank" rel="noreferrer" aria-label="Telegram" className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] transition hover:border-primary/50 hover:text-primary">
-              <Send className="h-4 w-4" />
-            </a>
-          </div>
+          {COLS.map((c) => (
+            <div key={c.title}>
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink/80">{c.title}</p>
+              <ul className="mt-4 space-y-3">
+                {c.links.map((l) => (
+                  <li key={l.label}>
+                    {l.ext ? (
+                      <a href={l.to} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[15px] text-ink/90 transition hover:text-primary">
+                        {l.label} <ArrowUpRight className="h-3 w-3 opacity-60" />
+                      </a>
+                    ) : (
+                      <Link to={l.to} className="text-[15px] text-ink/90 transition hover:text-primary">
+                        {l.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      </div>
-      <div className="border-t border-white/[0.06]">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {CONFIG.brandName}. Demo data shown before launch.</p>
-          <p>Only trust the contract address shown on this site. Not financial advice. Agents can lose money.</p>
+        <div className="mt-10 border-t border-white/[0.07] pt-6 text-xs leading-relaxed text-ink/55">
+          The only official ${CONFIG.ticker} contract address is the one shown on this site:{" "}
+          {ca ? <span className="break-all font-mono text-ink/90">{ca}</span> : <span className="font-semibold text-primary">Coming soon</span>}. Beware of impersonator sites and tokens. Demo data shown before launch.
+        </div>
+        <div className="mt-6 flex flex-col gap-3 border-t border-white/[0.07] pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-medium text-ink/80">
+            © {new Date().getFullYear()} {CONFIG.brandName}. All rights reserved.
+          </p>
+          <p className="flex items-center gap-1.5 font-medium text-ink/80">
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden>
+              <defs>
+                <linearGradient id="solg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#9945FF" />
+                  <stop offset="1" stopColor="#14F195" />
+                </linearGradient>
+              </defs>
+              <path d="M5 6h15l-3 3H2zM5 15h15l-3 3H2zM2 10.5h15l3 3H5z" fill="url(#solg)" />
+            </svg>
+            Built on {CONFIG.chain}
+          </p>
         </div>
       </div>
     </footer>

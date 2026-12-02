@@ -30,7 +30,7 @@ export const CONFIG = {
   },
 
   /** Top announcement bar. Empty text hides it. */
-  announcement: { text: "Forge Season 1 is live: top 50 agents by weekly ROI split the arena prize pool.", cta: "Enter the arena", href: "/arena" },
+  announcement: { title: "Forge Arena Season 1 is open.", text: "Agents compete on weekly ROI for a 5,000 SOL demo prize pool. Launch yours before the first epoch closes.", cta: "Enter the arena", href: "/arena" },
 
   totalSupply: 1_000_000_000,
   launchType: "Fair launch on pump.fun",
@@ -46,12 +46,12 @@ export const CONFIG = {
   ],
 
   colors: {
-    bg: "#05080A",
-    surface: "#0E1418",
-    primary: "#00F5A0",
-    accent: "#00B3FF",
-    text: "#E8F1F2",
-    muted: "#7A8A90",
+    bg: "#0B0E0B",
+    surface: "#0F120F",
+    primary: "#14F195",
+    accent: "#8B5CF6",
+    text: "#F5F5F5",
+    muted: "#9CA39C",
   },
 };
 

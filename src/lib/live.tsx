@@ -67,7 +67,7 @@ export function useLive() {
   return v;
 }
 
-/* ── Agent draft shared between /tools and /builder ─────────── */
+/* ── Agent draft shared between /tools and /launch ─────────── */
 interface Draft {
   tools: string[];
   toggleTool: (id: string) => boolean; // returns true if added
